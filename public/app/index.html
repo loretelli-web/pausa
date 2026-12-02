@@ -130,6 +130,14 @@
   .pausa-step { background:#F7FAFC; border-radius:20px; padding:30px 24px; width:100%; margin-top:6px; border:1px solid #B8CDDE; text-align:center; min-height:200px; display:flex; flex-direction:column; justify-content:center; }
   .pausa-step .ps-count { font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:#5B8CB3; font-weight:500; margin-bottom:16px; }
   .pausa-step .ps-text { font-family:'Playfair Display',serif; font-size:22px; line-height:1.45; color:#0F2A42; font-style:italic; }
+  /* ===== Pulso del mes ===== */
+  .pulso-q{margin-bottom:22px}
+  .pulso-label{font-size:15px;color:#1F2933;font-weight:500;margin-bottom:10px;line-height:1.4}
+  .pulso-select{width:100%;padding:12px 14px;border:1.5px solid #D7DEE5;border-radius:12px;font-size:15px;font-family:inherit;background:#fff;color:#1F2933}
+  .pulso-scale{display:flex;flex-wrap:wrap;gap:8px}
+  .pulso-scale .ps{flex:1 1 auto;min-width:40px;padding:12px 0;border:1.5px solid #D7DEE5;border-radius:10px;background:#fff;font-size:15px;font-family:inherit;color:#5B6672;cursor:pointer}
+  .pulso-scale .ps.active{background:#5B8CB3;border-color:#5B8CB3;color:#fff;font-weight:600}
+  .pulso-ends{display:flex;justify-content:space-between;font-size:11px;color:#8A95A1;margin-top:6px}
 </style>
 </head>
 <body>
@@ -149,6 +157,10 @@
       <div class="brand-sub">de Zen Corporativo</div>
       <div class="header-divider"></div>
     </div>
+    <div id="pulso-aviso" style="display:none;background:#EAF2F8;border:1px solid #B8CDDE;border-radius:14px;padding:14px 16px;margin:0 0 18px;text-align:center">
+      <div style="font-size:14px;color:#2d4a5e;line-height:1.45;margin-bottom:10px">📋 <strong>Es la última semana del mes.</strong><br>Tu Pulso del mes está abierto. Son 2 minutos y es anónimo.</div>
+      <button class="btn-ghost" style="max-width:260px;margin:0 auto" onclick="abrirPulso()">Responder el Pulso del mes</button>
+    </div>
     <div class="welcome-eyebrow">Para cuando el trabajo te lleva al límite</div>
     <p class="welcome-title">Tu cabeza<br>necesita<br><em>una pausa.</em></p>
     <p class="welcome-sub">No es debilidad. Es inteligencia.<br>Tres minutos. Un ejercicio. Ahora.</p>
@@ -162,6 +174,7 @@
     <button class="btn-ghost" style="max-width:300px" onclick="goTo('s-pausas')">🌿 Hacer una pausa activa</button>
     <p class="pulse-hint" style="margin-top:8px">un respiro de 2 minutos, cuando quieras</p>
     <button class="help-link" onclick="irDerivacionManual()">🤝 Necesito hablar con alguien</button>
+    <button id="pulso-link" class="help-link" onclick="abrirPulso()">📋 Pulso del mes</button>
     <div class="footer">
       <span class="footer-zf">· Zen Corporativo ·</span>
       <span class="footer-legal">Este espacio no reemplaza atención profesional.</span>
@@ -364,6 +377,124 @@
     </div>
   </div>
 
+  <!-- PULSO DEL MES -->
+  <div class="screen" id="s-pulso">
+    <div class="header"><div class="brand-main">Pausa</div><div class="header-divider"></div></div>
+    <button class="back-btn" onclick="goTo('s-welcome')">← Volver</button>
+    <p class="section-title">Pulso del mes</p>
+    <div style="background:#EAF2F8;border-radius:12px;padding:12px 14px;margin:10px 0 22px;font-size:13px;color:#2d4a5e;line-height:1.5;text-align:center">Es anónimo. La empresa ve porcentajes por sector, nunca respuestas individuales.</div>
+
+    <div class="pulso-q">
+      <p class="pulso-label">¿En qué sector trabajás?</p>
+      <!-- EDITÁ ESTA LISTA DE SECTORES SEGÚN LA EMPRESA -->
+      <select id="pulso-sector" class="pulso-select" onchange="checkPulso()">
+        <option value="">Elegí tu sector…</option>
+        <option>Administración</option>
+        <option>Comercial</option>
+        <option>Operaciones</option>
+        <option>Logística</option>
+        <option>RR.HH.</option>
+        <option>Sistemas</option>
+      </select>
+    </div>
+
+    <div class="pulso-q">
+      <p class="pulso-label">1. ¿Cómo estuvo tu carga de trabajo este mes?</p>
+      <div class="pulso-scale">
+        <button type="button" class="ps" onclick="setPulso('p1',1,this)">1</button>
+        <button type="button" class="ps" onclick="setPulso('p1',2,this)">2</button>
+        <button type="button" class="ps" onclick="setPulso('p1',3,this)">3</button>
+        <button type="button" class="ps" onclick="setPulso('p1',4,this)">4</button>
+        <button type="button" class="ps" onclick="setPulso('p1',5,this)">5</button>
+      </div>
+      <div class="pulso-ends"><span>Me desbordó</span><span>Manejable</span></div>
+    </div>
+
+    <div class="pulso-q">
+      <p class="pulso-label">2. ¿Tuviste claro qué se esperaba de vos?</p>
+      <div class="pulso-scale">
+        <button type="button" class="ps" onclick="setPulso('p2',1,this)">1</button>
+        <button type="button" class="ps" onclick="setPulso('p2',2,this)">2</button>
+        <button type="button" class="ps" onclick="setPulso('p2',3,this)">3</button>
+        <button type="button" class="ps" onclick="setPulso('p2',4,this)">4</button>
+        <button type="button" class="ps" onclick="setPulso('p2',5,this)">5</button>
+      </div>
+      <div class="pulso-ends"><span>Nada claro</span><span>Muy claro</span></div>
+    </div>
+
+    <div class="pulso-q">
+      <p class="pulso-label">3. ¿Sentiste reconocimiento por tu trabajo este mes?</p>
+      <div class="pulso-scale">
+        <button type="button" class="ps" onclick="setPulso('p3',1,this)">1</button>
+        <button type="button" class="ps" onclick="setPulso('p3',2,this)">2</button>
+        <button type="button" class="ps" onclick="setPulso('p3',3,this)">3</button>
+        <button type="button" class="ps" onclick="setPulso('p3',4,this)">4</button>
+        <button type="button" class="ps" onclick="setPulso('p3',5,this)">5</button>
+      </div>
+      <div class="pulso-ends"><span>Para nada</span><span>Mucho</span></div>
+    </div>
+
+    <div class="pulso-q">
+      <p class="pulso-label">4. ¿Sentiste apoyo de tu jefatura directa cuando lo necesitaste?</p>
+      <div class="pulso-scale">
+        <button type="button" class="ps" onclick="setPulso('p4',1,this)">1</button>
+        <button type="button" class="ps" onclick="setPulso('p4',2,this)">2</button>
+        <button type="button" class="ps" onclick="setPulso('p4',3,this)">3</button>
+        <button type="button" class="ps" onclick="setPulso('p4',4,this)">4</button>
+        <button type="button" class="ps" onclick="setPulso('p4',5,this)">5</button>
+      </div>
+      <div class="pulso-ends"><span>Ninguno</span><span>Total</span></div>
+    </div>
+
+    <div class="pulso-q">
+      <p class="pulso-label">5. ¿Con cuánta energía terminaste la mayoría de tus jornadas?</p>
+      <div class="pulso-scale">
+        <button type="button" class="ps" onclick="setPulso('p5',1,this)">1</button>
+        <button type="button" class="ps" onclick="setPulso('p5',2,this)">2</button>
+        <button type="button" class="ps" onclick="setPulso('p5',3,this)">3</button>
+        <button type="button" class="ps" onclick="setPulso('p5',4,this)">4</button>
+        <button type="button" class="ps" onclick="setPulso('p5',5,this)">5</button>
+      </div>
+      <div class="pulso-ends"><span>Sin energía</span><span>Con energía</span></div>
+    </div>
+
+    <div class="pulso-q">
+      <p class="pulso-label">6. Del 0 al 10, ¿recomendarías trabajar acá a un amigo?</p>
+      <div class="pulso-scale">
+        <button type="button" class="ps" onclick="setPulso('p6',0,this)">0</button>
+        <button type="button" class="ps" onclick="setPulso('p6',1,this)">1</button>
+        <button type="button" class="ps" onclick="setPulso('p6',2,this)">2</button>
+        <button type="button" class="ps" onclick="setPulso('p6',3,this)">3</button>
+        <button type="button" class="ps" onclick="setPulso('p6',4,this)">4</button>
+        <button type="button" class="ps" onclick="setPulso('p6',5,this)">5</button>
+        <button type="button" class="ps" onclick="setPulso('p6',6,this)">6</button>
+        <button type="button" class="ps" onclick="setPulso('p6',7,this)">7</button>
+        <button type="button" class="ps" onclick="setPulso('p6',8,this)">8</button>
+        <button type="button" class="ps" onclick="setPulso('p6',9,this)">9</button>
+        <button type="button" class="ps" onclick="setPulso('p6',10,this)">10</button>
+      </div>
+      <div class="pulso-ends"><span>Nada probable</span><span>Muy probable</span></div>
+    </div>
+
+    <div class="pulso-q">
+      <p class="pulso-label">7. ¿Qué cambiarías para trabajar mejor el mes que viene? <span style="color:#8A95A1;font-weight:400">(opcional)</span></p>
+      <textarea class="feel-textarea" id="pulso-texto" placeholder="Opcional — escribí lo que quieras."></textarea>
+    </div>
+
+    <button class="btn-main" id="btn-pulso" disabled onclick="enviarPulso()">Enviar el Pulso</button>
+  </div>
+
+  <!-- PULSO ENVIADO -->
+  <div class="screen" id="s-pulso-ok">
+    <div class="header"><div class="brand-main">Pausa</div><div class="header-divider"></div></div>
+    <div style="text-align:center;padding:48px 10px">
+      <div style="font-size:52px;line-height:1;margin-bottom:18px">✓</div>
+      <p class="section-title" style="text-align:center">¡Gracias!</p>
+      <p class="feel-label" style="text-align:center;margin-top:10px">Tu respuesta quedó registrada de forma anónima. Nos vemos el mes que viene.</p>
+      <button class="btn-main" style="margin-top:26px" onclick="goTo('s-welcome')">Volver al inicio</button>
+    </div>
+  </div>
+
   <!-- PAYWALL -->
   <div class="screen" id="s-paywall">
     <div class="header">
@@ -402,8 +533,50 @@
       }).catch(function(){});
     }catch(e){}
   }
+
+  // ===== PULSO DEL MES (encuesta mensual de clima, dentro de la app) =====
+  // Las respuestas se guardan en la pestaña "Pulso" de la misma planilla (anónimo).
+  function abrirPulso(){ goTo('s-pulso'); }
+  function initPulso(){
+    // El aviso destacado aparece solo en los últimos 7 días del mes.
+    var hoy = new Date();
+    var ultimoDia = new Date(hoy.getFullYear(), hoy.getMonth()+1, 0).getDate();
+    if((ultimoDia - hoy.getDate()) <= 6){
+      var aviso = document.getElementById('pulso-aviso');
+      if(aviso) aviso.style.display = 'block';
+    }
+  }
+  let pulsoResp = {};
+  function setPulso(q, val, el){
+    pulsoResp[q] = val;
+    var cont = el.parentElement;
+    cont.querySelectorAll('.ps').forEach(function(b){ b.classList.remove('active'); });
+    el.classList.add('active');
+    checkPulso();
+  }
+  function checkPulso(){
+    var sector = document.getElementById('pulso-sector').value;
+    var ok = sector && pulsoResp.p1 && pulsoResp.p2 && pulsoResp.p3 && pulsoResp.p4 && pulsoResp.p5 && (pulsoResp.p6 !== undefined);
+    document.getElementById('btn-pulso').disabled = !ok;
+  }
+  function enviarPulso(){
+    var sector = document.getElementById('pulso-sector').value;
+    var p7 = document.getElementById('pulso-texto').value || '';
+    try{
+      fetch(REGISTRO_URL, {
+        method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({ pulso:true, sector:sector,
+          p1:pulsoResp.p1, p2:pulsoResp.p2, p3:pulsoResp.p3,
+          p4:pulsoResp.p4, p5:pulsoResp.p5, p6:pulsoResp.p6, p7:p7 })
+      }).catch(function(){});
+    }catch(e){}
+    pulsoResp = {};
+    goTo('s-pulso-ok');
+  }
   let ejercicioAnterior = '';
   let situacionPendiente = '';
+  let nombresPrevios = [];   // nombres de ejercicios ya dados en esta sesión (para no repetir)
   let usoCount = parseInt(localStorage.getItem('bv_usos') || '0');
 
   const CHIPS_LISTA = ['Tengo mucha bronca','No puedo más','Siento que me ningunean','Estoy sin energía',
@@ -611,7 +784,7 @@
         body: JSON.stringify({
           perfil: `${usuarioActual.label} — ${usuarioActual.contexto}`,
           situacion: texto,
-          ejercicioAnterior: ejercicioAnterior || ''
+          ejerciciosPrevios: nombresPrevios
         })
       });
       const data = await res.json();
@@ -638,6 +811,9 @@
   // Render del ejercicio (compartido por el flujo normal y el de seguimiento)
   function renderEjercicio(contenido) {
     ejercicioAnterior = contenido;
+    // Guardar el nombre del ejercicio para no repetirlo en esta sesión
+    const mNombre = contenido.match(/\*\*(.+?)\*\*/);
+    if (mNombre) { nombresPrevios.push(mNombre[1].trim()); if (nombresPrevios.length > 12) nombresPrevios.shift(); }
     const html = contenido
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .split('\n').map(l => `<p>${l}</p>`).join('');
@@ -689,7 +865,8 @@
         body: JSON.stringify({
           perfil: `${usuarioActual.label} — ${usuarioActual.contexto}`,
           situacion: situacionPendiente || 'Necesito bajar la activación ahora.',
-          forzar: true
+          forzar: true,
+          ejerciciosPrevios: nombresPrevios
         })
       });
       const data = await res.json();
@@ -712,6 +889,9 @@
     detenerMusica();
     goTo('s-input');
   }
+
+  // Mostrar/ocultar el Pulso del mes según corresponda
+  initPulso();
 </script>
 </body>
 </html>
